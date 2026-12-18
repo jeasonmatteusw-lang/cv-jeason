@@ -352,5 +352,61 @@
       }
     });
   </script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.querySelector('[data-carrusel-8s]');
+    if (!root) return;
+
+    const slides = [...root.querySelectorAll('.slide-8s')];
+    const dots = [...root.querySelectorAll('.dot-8s')];
+    if (!slides.length) return;
+
+    let current = 0;
+    let timer = null;
+
+    const show = (idx) => {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((el, i) => {
+        el.classList.toggle('hidden', i !== current);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-forest', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-line', !active);
+      });
+    };
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const start = () => {
+      stop();
+      timer = setInterval(() => show(current + 1), 8000);
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.idx);
+        if (!Number.isNaN(idx)) {
+          show(idx);
+          start();
+        }
+      });
+    });
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+
+    show(0);
+    start();
+  });
+</script>
+
 </body>
 </html>
