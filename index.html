@@ -38,61 +38,58 @@
     };
   </script>
 
-  <style>
-    /* Ajustes base para una lectura editorial limpia y transiciones suaves */
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+<style>
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-    body {
-      background-color: #FFFFFF;
-      color: #1E2421;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
+  body {
+    background-color: #FFFFFF;
+    color: #1E2421;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
 
-    /* Selección de texto acorde a la paleta verde salvia */
-    ::selection {
-      background-color: #E9F0EC;
-      color: #234E36;
-    }
+  ::selection {
+    background-color: #E9F0EC;
+    color: #234E36;
+  }
 
-    /* Animación suave del acordeón mediante CSS Grid */
-    .accordion-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
-      opacity: 0;
-    }
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+    opacity: 0;
+  }
 
-    .accordion-item[data-open="true"] .accordion-panel {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
+  .accordion-item[data-open="true"] .accordion-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 
-    .accordion-inner {
-      overflow: hidden;
-    }
+  .accordion-content {
+    overflow: hidden;
+    min-height: 0;
+  }
 
-    /* Rotación suave del ícono + a × */
-    .accordion-icon {
-      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.2s ease;
-    }
+  .accordion-icon {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.2s ease;
+  }
 
-    .accordion-item[data-open="true"] .accordion-icon {
-      transform: rotate(45deg);
-      color: #234E36;
-    }
+  .accordion-item[data-open="true"] .accordion-icon {
+    transform: rotate(45deg);
+    color: #234E36;
+  }
 
-    /* Anillo de foco accesible en verde bosque */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid #234E36;
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-  </style>
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #234E36;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+</style>
+
 </head>
 <body class="bg-paper text-ink antialiased">
 
