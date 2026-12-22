@@ -248,79 +248,79 @@
     </section>
 
 
-    <!-- Pestaña 3: Servicios -->
-    <section id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" class="tab-panel">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start" id="accordion-list">
-        <div class="accordion-item rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-5 py-4 text-center hover:bg-soft/70 transition-colors cursor-pointer" aria-expanded="false" aria-controls="acc-1" id="trig-1">
-            <span class="text-base font-bold text-forest">Escuela de Guitarra</span>
-            <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
-          </button>
-          <div id="acc-1" role="region" aria-labelledby="trig-1" class="accordion-panel">
-            <div class="accordion-content">
-              <p class="pb-5 px-5 text-sm leading-[1.7] text-ink text-center">
-                Clases grupales e individuales para niños, adolescentes y adultos, adaptadas a distintos ritmos y niveles, con materiales y guías propias.
-              </p>
-            </div>
-          </div>
-        </div>
+        <!-- Pestaña 3: Servicios (3 servicios, bloques completos en zigzag, sin "Leer más") -->
+    <section id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" class="tab-panel space-y-16">
 
-        <div class="accordion-item rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-5 py-4 text-center hover:bg-soft/70 transition-colors cursor-pointer" aria-expanded="false" aria-controls="acc-2" id="trig-2">
-            <span class="text-base font-bold text-forest">Música para bebés</span>
-            <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
-          </button>
-          <div id="acc-2" role="region" aria-labelledby="trig-2" class="accordion-panel">
-            <div class="accordion-content">
-              <p class="pb-5 px-5 text-sm leading-[1.7] text-ink text-center">
-                Espacio de exploración musical para bebés y cuidadores, centrado en el juego sonoro, la estimulación temprana, el ritmo y el vínculo afectivo.
-              </p>
-            </div>
+      <!-- 1. Escuela de Guitarra: Imagen | Texto -->
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center pb-16 border-b border-line">
+        <div class="md:col-span-5">
+          <div class="aspect-[4/3] w-full rounded-xl border border-dashed border-line bg-soft/40 flex items-center justify-center text-xs uppercase tracking-widest text-muted text-center px-4">
+            Imagen — Escuela de Guitarra
           </div>
         </div>
+        <div class="md:col-span-7 space-y-4">
+          <h2 class="text-2xl font-semibold tracking-wide text-forest">Escuela de Guitarra</h2>
+          <p class="text-base leading-[1.8] text-ink">
+            Programa de formación en guitarra para niñas, niños, jóvenes y adultos, organizado en tres módulos (nueve meses en total) con un enfoque práctico, cercano y conectado con el repertorio que cada persona disfruta.
+          </p>
+          <p class="text-sm sm:text-base leading-[1.8] text-muted">
+            Programa estructurado en tres módulos (nueve meses en total; cada módulo comprende tres ciclos de ocho horas distribuidas en cuatro sesiones), pensado para niñas, niños, jóvenes y adultos:
+          </p>
+          <ul class="space-y-2.5 text-sm sm:text-base leading-[1.75] text-ink list-disc pl-5">
+            <li><strong class="text-forest">Módulo I — Fundamentos:</strong> Introducción paso a paso a los elementos teóricos, técnicos y prácticos de la guitarra bajo un enfoque funcional y creativo, adaptando obras reconocidas y afines al gusto de los participantes para tocar melodías desde la primera sesión.</li>
+            <li><strong class="text-forest">Módulo II — Afianzamiento:</strong> Consolidación de la base inicial con nuevos ritmos, teoría musical, ejercicios técnicos, acordes, progresiones armónicas, posiciones y ampliación de repertorio a partir de los intereses del grupo.</li>
+            <li><strong class="text-forest">Módulo III — Repertorio, creación y cuidado:</strong> Aplicación de lo aprendido en géneros musicales, músicas tradicionales y folclóricas, cierre de acordes básicos y círculos armónicos, perfeccionamiento de articulaciones, exploración compositiva y nociones teórico-prácticas de cuidado y mantenimiento del instrumento.</li>
+          </ul>
+        </div>
+      </article>
 
-        <div class="accordion-item rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-5 py-4 text-center hover:bg-soft/70 transition-colors cursor-pointer" aria-expanded="false" aria-controls="acc-3" id="trig-3">
-            <span class="text-base font-bold text-forest">Ensambles</span>
-            <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
-          </button>
-          <div id="acc-3" role="region" aria-labelledby="trig-3" class="accordion-panel">
-            <div class="accordion-content">
-              <p class="pb-5 px-5 text-sm leading-[1.7] text-ink text-center">
-                Montaje vocal e instrumental grupal con arreglos y adaptaciones pensadas para distintas temáticas, edades y contextos institucionales o comunitarios.
-              </p>
-            </div>
+      <!-- 2. Musicoterapia: Texto | Imagen -->
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center pb-16 border-b border-line">
+        <div class="md:col-span-7 order-2 md:order-1 space-y-5">
+          <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-wide text-forest">Musicoterapia</h2>
+            <p class="text-base leading-[1.8] text-ink">
+              Disciplina profesional que utiliza experiencias musicales para promover la salud, el bienestar, las capacidades y el desarrollo en los ámbitos personal y social.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-base font-semibold text-forest">Componiendo mi Bienestar</h3>
+            <p class="text-sm sm:text-base leading-[1.8] text-ink">
+              Proceso de musicoterapia grupal dirigido a niñas, niños, jóvenes y adultos con discapacidad intelectual, orientado a fortalecer su calidad de vida mediante la autodeterminación, la inclusión social, el desarrollo personal y las relaciones interpersonales. Se desarrolla a lo largo de 20 sesiones distribuidas en tres etapas: valoración inicial, intervención y cierre y evaluación.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-base font-semibold text-forest">Métodos receptivos</h3>
+            <p class="text-sm sm:text-base leading-[1.8] text-ink">
+              Experiencias de escucha terapéutica en las que cada persona responde a la música desde distintas expresiones, empleando música en vivo. Según el propósito de cada sesión, pueden favorecer la calma o la estimulación, el vínculo corporal y emocional, la memoria, la imaginación y el sentido de pertenencia.
+            </p>
           </div>
         </div>
+        <div class="md:col-span-5 order-1 md:order-2">
+          <div class="aspect-[4/3] w-full rounded-xl border border-dashed border-line bg-soft/40 flex items-center justify-center text-xs uppercase tracking-widest text-muted text-center px-4">
+            Imagen — Musicoterapia
+          </div>
+        </div>
+      </article>
 
-        <div class="accordion-item rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-5 py-4 text-center hover:bg-soft/70 transition-colors cursor-pointer" aria-expanded="false" aria-controls="acc-4" id="trig-4">
-            <span class="text-base font-bold text-forest">Educación social y emocional a través de la arteterapia</span>
-            <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
-          </button>
-          <div id="acc-4" role="region" aria-labelledby="trig-4" class="accordion-panel">
-            <div class="accordion-content">
-              <p class="pb-5 px-5 text-sm leading-[1.7] text-ink text-center">
-                Encuentros y talleres para personas con discapacidad intelectual, donde el arte y la creación funcionan como mediación para el vínculo, la autonomía y el bienestar socioemocional.
-              </p>
-            </div>
+      <!-- 3. Re-crear las emociones: Imagen | Texto -->
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5">
+          <div class="aspect-[4/3] w-full rounded-xl border border-dashed border-line bg-soft/40 flex items-center justify-center text-xs uppercase tracking-widest text-muted text-center px-4">
+            Imagen — Re-crear las emociones
           </div>
         </div>
+        <div class="md:col-span-7 space-y-4">
+          <h2 class="text-2xl font-semibold tracking-wide text-forest">Re-crear las emociones</h2>
+          <p class="text-base leading-[1.8] text-ink">
+            Programa grupal de arteterapia orientado a fortalecer las habilidades socioemocionales, la creatividad y el bienestar de personas con discapacidad intelectual, a través de experiencias artísticas adaptadas a sus necesidades de apoyo y a la interacción del grupo.
+          </p>
+          <p class="text-sm sm:text-base leading-[1.8] text-ink">
+            Proceso terapéutico grupal que articula música, pintura, danza y teatro en propuestas creativas ajustadas a cada grupo, favoreciendo la expresión emocional y la participación activa en un entorno seguro y respetuoso. Se estructura en 20 sesiones repartidas en tres fases: valoración inicial, intervención y cierre con evaluación.
+          </p>
+        </div>
+      </article>
 
-        <div class="accordion-item rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-5 py-4 text-center hover:bg-soft/70 transition-colors cursor-pointer" aria-expanded="false" aria-controls="acc-5" id="trig-5">
-            <span class="text-base font-bold text-forest">Musicoterapia</span>
-            <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
-          </button>
-          <div id="acc-5" role="region" aria-labelledby="trig-5" class="accordion-panel">
-            <div class="accordion-content">
-              <p class="pb-5 px-5 text-sm leading-[1.7] text-ink text-center">
-                Disciplina que usa el sonido y la música de forma intencional para favorecer el bienestar, la presencia y la calma. Desde un enfoque receptivo y de escucha guiada, invita a pausar y habitar el cuerpo en un entorno cuidado.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Pestaña 4: Contacto -->
