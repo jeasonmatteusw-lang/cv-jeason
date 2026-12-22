@@ -403,21 +403,18 @@
         />
       </div>
 
-      <select
-        name="Interes"
-        class="w-full bg-transparent border-0 border-b border-line py-2 text-sm text-muted focus:outline-none focus:border-forest transition-colors cursor-pointer"
-      >
-        <option value="General">¿Sobre qué te gustaría conversar? (opcional)</option>
-        <option value="Clases de guitarra">Formación musical / Guitarra</option>
-        <option value="Musicoterapia / Arteterapia">Musicoterapia o arteterapia</option>
-        <option value="Educacion socioemocional">Educación socioemocional / Colegios</option>
-        <option value="Investigacion o colaboracion">Investigación o colaboración</option>
-      </select>
+       <input
+        type="tel"
+        name="Telefono"
+        placeholder="Número de teléfono (opcional)"
+        class="w-full bg-transparent border-0 border-b border-line py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-forest transition-colors"
+      />
+
 
       <textarea
         name="Mensaje"
         rows="3"
-        placeholder="Cuéntame brevemente en qué te puedo acompañar *"
+        placeholder="Escribe tu mensaje"
         required
         class="w-full bg-transparent border-0 border-b border-line py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-forest transition-colors resize-none"
       ></textarea>
