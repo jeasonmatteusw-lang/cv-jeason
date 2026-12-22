@@ -34,17 +34,89 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #1E2421;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    ::selection {
+      background-color: #E9F0EC;
+      color: #234E36;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: #234E36;
+      border-bottom-color: #234E36;
+      font-weight: 600;
+    }
+
+    .slide-8s {
+      display: none;
+    }
+
+    .slide-8s.is-active {
+      display: block;
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+    }
+
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-content {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .accordion-icon {
+      transition: transform 0.25s ease, color 0.2s ease;
+    }
+
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+      color: #234E36;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #234E36;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+  </style>
 </head>
 <body class="bg-paper text-ink antialiased">
 
-  <main class="w-full max-w-[720px] mx-auto px-6 sm:px-8 pt-12 pb-20 sm:pt-20 sm:pb-28">
+  <main class="w-full max-w-[720px] mx-auto px-6 sm:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24">
 
-    <div class="border-t border-line pt-3 mb-4 sm:mb-5 flex justify-end"></div>
+    <div class="border-t border-line pt-3 mb-6 flex justify-end"></div>
 
-    <!-- 1. Encabezado -->
-    <header class="mb-10 sm:mb-12">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
+    <!-- Encabezado fijo -->
+    <header class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-5">
         <div class="min-w-0">
           <h1 class="text-3xl sm:text-[2.65rem] font-semibold tracking-tight text-forest leading-[1.12]">
             JEASON MATEUS
@@ -62,50 +134,70 @@
         </div>
       </div>
 
-      <p class="text-base sm:text-[1.08rem] leading-[1.75] text-muted font-normal text-justify">
-        Soy Jeason Mateus. Nací en Bogotá y me apasionan la educación, la música y los procesos de enseñanza-aprendizaje. Me interesan especialmente la investigación, la investigación-creación, la inclusión social y diseñar estrategias pedagógicas.
-      </p>
+      <!-- Navegación por pestañas -->
+      <nav aria-label="Secciones principales" role="tablist" class="flex flex-wrap gap-2 sm:gap-6 border-b border-line">
+        <button type="button" role="tab" id="tab-inicio" aria-controls="panel-inicio" aria-selected="true" data-tab="inicio"
+          class="tab-btn py-3 px-1 text-sm text-muted border-b-2 border-transparent hover:text-forest transition-colors cursor-pointer">
+          Inicio
+        </button>
+        <button type="button" role="tab" id="tab-recorrido" aria-controls="panel-recorrido" aria-selected="false" data-tab="recorrido"
+          class="tab-btn py-3 px-1 text-sm text-muted border-b-2 border-transparent hover:text-forest transition-colors cursor-pointer">
+          Recorrido
+        </button>
+        <button type="button" role="tab" id="tab-servicios" aria-controls="panel-servicios" aria-selected="false" data-tab="servicios"
+          class="tab-btn py-3 px-1 text-sm text-muted border-b-2 border-transparent hover:text-forest transition-colors cursor-pointer">
+          Servicios
+        </button>
+        <button type="button" role="tab" id="tab-contacto" aria-controls="panel-contacto" aria-selected="false" data-tab="contacto"
+          class="tab-btn py-3 px-1 text-sm text-muted border-b-2 border-transparent hover:text-forest transition-colors cursor-pointer">
+          Contacto
+        </button>
+      </nav>
     </header>
 
-    <!-- Identidad -->
-    <section aria-label="Identidad" class="mb-10 text-center">
-      <div class="grid grid-cols-1 sm:grid-cols-3 border border-line rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-line bg-soft/30">
-        <details class="group p-4 sm:p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-base sm:text-lg font-medium text-forest hover:opacity-80 transition-opacity">
-            <span>Escuchante</span>
-            <span class="text-forest/70 text-base transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-sm sm:text-[0.96rem] leading-[1.65] text-ink">
-            Vivo el mundo desde la auralidad; escucho la ciudad y a quienes la habitan.
-          </p>
-        </details>
+    <!-- Pestaña 1: Inicio -->
+    <section id="panel-inicio" role="tabpanel" aria-labelledby="tab-inicio" class="tab-panel is-active">
+      <p class="text-base sm:text-[1.08rem] leading-[1.75] text-muted font-normal mb-8 text-justify">
+        Soy Jeason Mateus. Nací en Bogotá y me apasionan la educación, la música y los procesos de enseñanza-aprendizaje. Me interesan especialmente la investigación, la investigación-creación, la inclusión social y diseñar estrategias pedagógicas.
+      </p>
 
-        <details class="group p-4 sm:p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-base sm:text-lg font-medium text-forest hover:opacity-80 transition-opacity">
-            <span>Ciudadano</span>
-            <span class="text-forest/70 text-base transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-sm sm:text-[0.96rem] leading-[1.65] text-ink">
-            Me interesa involucrarme en los territorios que visito, reconocer sus dinámicas y hacerme parte de cada lugar por donde paso.
-          </p>
-        </details>
+      <div aria-label="Identidad" class="text-center">
+        <div class="grid grid-cols-1 sm:grid-cols-3 border border-line rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-line bg-soft/30">
+          <details class="group p-4 sm:p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-base sm:text-lg font-medium text-forest hover:opacity-80 transition-opacity">
+              <span>Escuchante</span>
+              <span class="text-forest/70 text-base transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[0.96rem] leading-[1.65] text-ink">
+              Vivo el mundo desde la auralidad; escucho la ciudad y a quienes la habitan.
+            </p>
+          </details>
 
-        <details class="group p-4 sm:p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-base sm:text-lg font-medium text-forest hover:opacity-80 transition-opacity">
-            <span>Reeducador</span>
-            <span class="text-forest/70 text-base transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-sm sm:text-[0.96rem] leading-[1.65] text-ink">
-            Me gusta entender y comprender las formas en que vivimos y nos relacionamos.
-          </p>
-        </details>
+          <details class="group p-4 sm:p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-base sm:text-lg font-medium text-forest hover:opacity-80 transition-opacity">
+              <span>Ciudadano</span>
+              <span class="text-forest/70 text-base transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[0.96rem] leading-[1.65] text-ink">
+              Me interesa involucrarme en los territorios que visito, reconocer sus dinámicas y hacerme parte de cada lugar por donde paso.
+            </p>
+          </details>
+
+          <details class="group p-4 sm:p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-center gap-2 text-base sm:text-lg font-medium text-forest hover:opacity-80 transition-opacity">
+              <span>Reeducador</span>
+              <span class="text-forest/70 text-base transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-[0.96rem] leading-[1.65] text-ink">
+              Me gusta entender y comprender las formas en que vivimos y nos relacionamos.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <hr class="border-t border-line mb-12 sm:mb-14" />
-
-    <!-- 2. Carrusel automático (8s) -->
-    <section aria-label="Enfoque y recorrido" class="mb-12" data-carrusel-8s>
+    <!-- Pestaña 2: Recorrido -->
+    <section id="panel-recorrido" role="tabpanel" aria-labelledby="tab-recorrido" class="tab-panel" data-carrusel-8s>
       <div class="border border-line rounded-xl bg-soft/20 p-5 sm:p-7">
         <div class="relative min-h-[155px] sm:min-h-[125px]">
           <p class="slide-8s is-active text-justify text-base sm:text-[1.03rem] leading-[1.78] text-ink">
@@ -120,26 +212,26 @@
         </div>
 
         <div class="mt-5 flex items-center justify-center gap-2" aria-label="Indicador de diapositivas">
-          <button type="button" class="dot-8s is-active h-2 w-6 rounded-full bg-forest transition-all" data-idx="0" aria-label="Diapositiva 1"></button>
+          <button type="button" class="dot-8s h-2 w-6 rounded-full bg-forest transition-all" data-idx="0" aria-label="Diapositiva 1"></button>
           <button type="button" class="dot-8s h-2 w-2 rounded-full bg-line transition-all" data-idx="1" aria-label="Diapositiva 2"></button>
           <button type="button" class="dot-8s h-2 w-2 rounded-full bg-line transition-all" data-idx="2" aria-label="Diapositiva 3"></button>
         </div>
       </div>
     </section>
 
-    <!-- 3. Servicios -->
-    <section aria-labelledby="titulo-programas" class="mt-16 sm:mt-20">
-      <h2 id="titulo-programas" class="text-xs font-semibold uppercase tracking-[0.12em] text-forest mb-5 text-center">
+    <!-- Pestaña 3: Servicios -->
+    <section id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" class="tab-panel">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-forest mb-5 text-center">
         Servicios
       </h2>
 
       <div class="flex flex-wrap items-start justify-center gap-3" id="accordion-list">
         <div class="accordion-item w-full sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)] rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="panel-1" id="trigger-1">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="acc-1" id="trig-1">
             <span class="text-[0.98rem] sm:text-[1rem] font-bold text-forest">Escuela de Guitarra</span>
             <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
           </button>
-          <div id="panel-1" role="region" aria-labelledby="trigger-1" class="accordion-panel">
+          <div id="acc-1" role="region" aria-labelledby="trig-1" class="accordion-panel">
             <div class="accordion-content">
               <p class="pb-4 px-4 text-[0.94rem] sm:text-[0.97rem] leading-[1.7] text-ink text-center">
                 Clases grupales e individuales para niños, adolescentes y adultos, adaptadas a distintos ritmos y niveles, con materiales y guías propias.
@@ -149,11 +241,11 @@
         </div>
 
         <div class="accordion-item w-full sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)] rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="panel-2" id="trigger-2">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="acc-2" id="trig-2">
             <span class="text-[0.98rem] sm:text-[1rem] font-bold text-forest">Música para bebés</span>
             <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
           </button>
-          <div id="panel-2" role="region" aria-labelledby="trigger-2" class="accordion-panel">
+          <div id="acc-2" role="region" aria-labelledby="trig-2" class="accordion-panel">
             <div class="accordion-content">
               <p class="pb-4 px-4 text-[0.94rem] sm:text-[0.97rem] leading-[1.7] text-ink text-center">
                 Espacio de exploración musical para bebés y cuidadores, centrado en el juego sonoro, la estimulación temprana, el ritmo y el vínculo afectivo.
@@ -163,11 +255,11 @@
         </div>
 
         <div class="accordion-item w-full sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)] rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="panel-3" id="trigger-3">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="acc-3" id="trig-3">
             <span class="text-[0.98rem] sm:text-[1rem] font-bold text-forest">Ensambles</span>
             <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
           </button>
-          <div id="panel-3" role="region" aria-labelledby="trigger-3" class="accordion-panel">
+          <div id="acc-3" role="region" aria-labelledby="trig-3" class="accordion-panel">
             <div class="accordion-content">
               <p class="pb-4 px-4 text-[0.94rem] sm:text-[0.97rem] leading-[1.7] text-ink text-center">
                 Montaje vocal e instrumental grupal con arreglos y adaptaciones pensadas para distintas temáticas, edades y contextos institucionales o comunitarios.
@@ -177,11 +269,11 @@
         </div>
 
         <div class="accordion-item w-full sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)] rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="panel-4" id="trigger-4">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="acc-4" id="trig-4">
             <span class="text-[0.98rem] sm:text-[1rem] font-bold text-forest">Educación social y emocional a través de la arteterapia</span>
             <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
           </button>
-          <div id="panel-4" role="region" aria-labelledby="trigger-4" class="accordion-panel">
+          <div id="acc-4" role="region" aria-labelledby="trig-4" class="accordion-panel">
             <div class="accordion-content">
               <p class="pb-4 px-4 text-[0.94rem] sm:text-[0.97rem] leading-[1.7] text-ink text-center">
                 Encuentros y talleres para personas con discapacidad intelectual, donde el arte y la creación funcionan como mediación para el vínculo, la autonomía y el bienestar socioemocional.
@@ -191,11 +283,11 @@
         </div>
 
         <div class="accordion-item w-full sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)] rounded-xl border border-line bg-white/70 overflow-hidden" data-open="false">
-          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="panel-5" id="trigger-5">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-center gap-2 px-4 py-4 text-center hover:bg-soft/70 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="acc-5" id="trig-5">
             <span class="text-[0.98rem] sm:text-[1rem] font-bold text-forest">Musicoterapia</span>
             <span class="accordion-icon text-forest font-normal leading-none" aria-hidden="true">+</span>
           </button>
-          <div id="panel-5" role="region" aria-labelledby="trigger-5" class="accordion-panel">
+          <div id="acc-5" role="region" aria-labelledby="trig-5" class="accordion-panel">
             <div class="accordion-content">
               <p class="pb-4 px-4 text-[0.94rem] sm:text-[0.97rem] leading-[1.7] text-ink text-center">
                 Disciplina que usa el sonido y la música de forma intencional para favorecer el bienestar, la presencia y la calma. Desde un enfoque receptivo y de escucha guiada, invita a pausar y habitar el cuerpo en un entorno cuidado.
@@ -206,39 +298,95 @@
       </div>
     </section>
 
-    <!-- 4. Cierre y contacto -->
-    <footer class="mt-16 sm:mt-20 pt-12 border-t border-line flex flex-col items-center text-center gap-6">
-      <a
-        href="https://wa.me/573144891158?text=Hola%20Jeason%2C%20me%20gustar%C3%ADa%20conversar%20contigo."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2.5 bg-forest hover:bg-forest-hover text-white text-sm font-medium px-5 py-3 rounded-lg transition-colors duration-150"
-      >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        </svg>
-        <span>Escribir por WhatsApp</span>
-      </a>
+    <!-- Pestaña 4: Contacto -->
+    <section id="panel-contacto" role="tabpanel" aria-labelledby="tab-contacto" class="tab-panel">
+      <div class="pt-4 flex flex-col items-center text-center gap-6">
+        <a
+          href="https://wa.me/573144891158?text=Hola%20Jeason%2C%20me%20gustar%C3%ADa%20conversar%20contigo."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 bg-forest hover:bg-forest-hover text-white text-sm font-medium px-5 py-3 rounded-lg transition-colors duration-150"
+        >
+          <span>Escribir por WhatsApp</span>
+        </a>
 
-      <div class="flex flex-col items-center space-y-3">
-        <img
-          src="./Firmas.png"
-          alt="Firmas de Jeason Mateus"
-          class="h-12 w-auto object-contain opacity-90"
-        />
-        <p class="text-sm text-muted text-center">
-          <a
-            href="mailto:jeasonmatteusw2@gmail.com"
-            class="hover:text-forest underline underline-offset-4 decoration-line hover:decoration-forest transition-colors duration-150"
-          >jeasonmatteusw2@gmail.com</a>
-          <span class="mx-2 text-line" aria-hidden="true">·</span>
-          <span>Bogotá, Colombia</span>
-        </p>
+        <div class="flex flex-col items-center space-y-3">
+          <img
+            src="./Firmas.png"
+            alt="Firmas de Jeason Mateus"
+            class="h-12 w-auto object-contain opacity-90"
+          />
+          <p class="text-sm text-muted text-center">
+            <a
+              href="mailto:jeasonmatteusw2@gmail.com"
+              class="hover:text-forest underline underline-offset-4 decoration-line hover:decoration-forest transition-colors duration-150"
+            >jeasonmatteusw2@gmail.com</a>
+            <span class="mx-2 text-line" aria-hidden="true">·</span>
+            <span>Bogotá, Colombia</span>
+          </p>
+        </div>
       </div>
-    </footer>
+    </section>
 
   </main>
 
-  <script src="./script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Pestañas internas
+      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      function activateTab(tabName) {
+        tabs.forEach(function (tab) {
+          const isSelected = tab.dataset.tab === tabName;
+          tab.setAttribute('aria-selected', String(isSelected));
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.id === 'panel-' + tabName);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activateTab(tab.dataset.tab);
+        });
+      });
+
+      // Acordeones en Servicios
+      document.querySelectorAll('.accordion-item').forEach(function (item) {
+        const trigger = item.querySelector('.accordion-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', function () {
+          const nextState = item.getAttribute('data-open') !== 'true';
+          item.setAttribute('data-open', String(nextState));
+          trigger.setAttribute('aria-expanded', String(nextState));
+        });
+      });
+
+      // Carrusel de 8s en Recorrido
+      const slides = Array.from(document.querySelectorAll('.slide-8s'));
+      const dots = Array.from(document.querySelectorAll('.dot-8s'));
+      if (slides.length > 0) {
+        let current = 0;
+        function showSlide(index) {
+          current = (index + slides.length) % slides.length;
+          slides.forEach(function (s, i) { s.classList.toggle('is-active', i === current); });
+          dots.forEach(function (d, i) {
+            const active = i === current;
+            d.classList.toggle('w-6', active);
+            d.classList.toggle('bg-forest', active);
+            d.classList.toggle('w-2', !active);
+            d.classList.toggle('bg-line', !active);
+          });
+        }
+        dots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            showSlide(Number(dot.dataset.idx));
+          });
+        });
+        setInterval(function () { showSlide(current + 1); }, 8000);
+      }
+    });
+  </script>
 </body>
 </html>
