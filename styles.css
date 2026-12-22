@@ -1,0 +1,208 @@
+/* === VARIABLES Y COLORES (Tu identidad) === */
+:root {
+  --color-primario: #1b4332;   /* Verde oscuro de Jeason Mateus */
+  --color-texto: #2d2d2d;
+  --color-texto-suave: #666666;
+  --color-linea: #d9d9d9;
+  --color-fondo: #ffffff;
+  --fuente-principal: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* === BASE Y RESET === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* === ENCABEZADO / HERO === */
+header {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid var(--color-linea);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-primario);
+}
+
+header .subtitulo {
+  font-style: italic;
+  color: var(--color-texto-suave);
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+/* === SECCIONES GENERALES === */
+section {
+  padding: 70px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+/* === PERFILES (Escuchante, Ciudadano, Reeducador) === */
+.grid-perfiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.perfil-item {
+  border-top: 1px solid var(--color-linea);
+  padding-top: 20px;
+}
+
+.perfil-item h3 {
+  font-size: 1.15rem;
+  color: var(--color-primario);
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.perfil-item p {
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+/* === SECCIÓN DE CONTACTO (Estilo Carolina Rosales) === */
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contacto-info h2 {
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  margin-bottom: 20px;
+}
+
+.contacto-info p {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+/* Formulario con solo líneas inferiores */
+.form-minimal {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-minimal input,
+.form-minimal textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--color-texto);
+  padding: 10px 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background: transparent;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-minimal input:focus,
+.form-minimal textarea:focus {
+  border-bottom-color: var(--color-primario);
+}
+
+.btn-enviar {
+  align-self: center;
+  background: transparent;
+  border: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-texto);
+  padding: 12px 30px;
+  cursor: pointer;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.btn-enviar:hover {
+  color: var(--color-primario);
+  opacity: 0.7;
+}
+
+/* === PIE DE PÁGINA (FOOTER) === */
+footer {
+  padding: 50px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  font-size: 0.9rem;
+}
+
+footer h4 {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--color-texto);
+}
+
+footer a {
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+}
+
+footer a:hover {
+  color: var(--color-primario);
+}
+
+/* === RESPONSIVO (Celulares) === */
+@media (max-width: 768px) {
+  .grid-perfiles,
+  .contacto-grid,
+  .form-fila,
+  footer {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+}
